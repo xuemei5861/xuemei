@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">图片字幕生成器</h1>
+        <div class="main-content">
+            <!-- 左侧设置区域 -->
+            <div class="settings-panel">
+                <!-- 上传图片模块 -->
+                <div class="module">
+                    <h2 class="module-title">上传图片</h2>
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                    <button id="select-image-btn" class="btn primary-btn">+ 选择图片</button>
+                    <p id="uploaded-file-name" class="file-name"></p>
+                </div>
+                
+                <!-- 字幕设置模块 -->
+                <div class="module">
+                    <h2 class="module-title">字幕设置</h2>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label for="subtitle-height">字幕高度</label>
+                            <div class="input-group">
+                                <input type="number" id="subtitle-height" value="80" min="10" max="200">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label for="font-size">字体大小</label>
+                            <div class="input-group">
+                                <input type="number" id="font-size" value="40" min="10" max="100">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label for="font-color">字体颜色</label>
+                            <div class="input-group">
+                                <input type="color" id="font-color" value="#FFFFFF">
+                                <input type="text" id="font-color-hex" value="#FFFFFF" maxlength="7">
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label for="outline-color">轮廓颜色</label>
+                            <div class="input-group">
+                                <input type="color" id="outline-color" value="#000000">
+                                <input type="text" id="outline-color-hex" value="#000000" maxlength="7">
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label for="font-family">字体样式</label>
+                            <select id="font-family">
+                                <option value="Microsoft YaHei">微软雅黑</option>
+                                <option value="SimSun">宋体</option>
+                                <option value="SimHei">黑体</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Helvetica">Helvetica</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="font-weight">字体粗细</label>
+                            <select id="font-weight">
+                                <option value="normal">正常</option>
+                                <option value="bold">粗体</option>
+                                <option value="lighter">细体</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 字幕内容模块 -->
+                <div class="module">
+                    <h2 class="module-title">字幕内容</h2>
+                    <textarea id="subtitle-content" rows="4" placeholder="请输入字幕内容，每行将作为单独的字幕行显示">这是Manus的相关照片
+也是一个历史性的时刻
+Manus不一定会笑到最后
+但世界已经因此开始发生一些变化</textarea>
+                </div>
+                
+                <!-- 操作模块 -->
+                <div class="module">
+                    <button id="generate-btn" class="btn primary-btn">生成字幕图片</button>
+                    <button id="save-btn" class="btn secondary-btn">保存图片</button>
+                    <p id="status-message" class="status-message"></p>
+                </div>
+            </div>
+            
+            <!-- 右侧预览区域 -->
+            <div class="preview-panel">
+                <h2 class="module-title">预览</h2>
+                <div class="preview-container">
+                    <div class="image-container">
+                        <img id="preview-image" class="preview-image" src="" alt="预览图片">
+                    </div>
+                    <div id="subtitle-preview" class="subtitle-preview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 隐藏的Canvas元素用于图片处理 -->
+    <canvas id="canvas" style="display: none;"></canvas>
+    
+    <script src="script.js"></script>
+</body>
+</html>
